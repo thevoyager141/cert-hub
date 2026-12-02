@@ -48,17 +48,17 @@ window.CCAO_EXTRA.push(
 
   { ts:"2.2", lvl:"실전",
     q:`An enterprise customer requires zero data retention (ZDR) for all agent traffic. The team wants to use Claude Managed Agents. Which statement reflects the documented constraints?`,
-    ko:`기업 고객이 모든 에이전트 트래픽에 데이터 무보존(ZDR)을 요구함. 팀은 Claude Managed Agents를 쓰고 싶음. 문서화된 제약을 맞게 설명한 것은 무엇인가?`,
+    ko:`기업 고객이 모든 에이전트 트래픽에 데이터 무보관(ZDR)을 요구함. 팀은 Claude Managed Agents를 쓰고 싶음. 문서화된 제약을 맞게 설명한 것은 무엇인가?`,
     opts:[
-      {t:`Managed Agents is ZDR-eligible only with a self-hosted environment; cloud sessions persist until deleted.`, ko:`Managed Agents는 자체 호스팅 환경에서만 ZDR 대상이며, 클라우드 세션은 지울 때까지 남음`, ok:true},
-      {t:`Managed Agents is ZDR-eligible in every environment, because sessions are deleted when they end.`, ko:`세션이 끝나면 지워지므로 Managed Agents는 모든 환경에서 ZDR 대상임`},
+      {t:`Only self-hosted Claude Managed Agents, with the whole service on your infrastructure, is eligible.`, ko:`서비스 전체를 자체 인프라에서 운영하는 자체 호스팅 Claude Managed Agents만 대상임`, ok:true},
+      {t:`A self-hosted sandbox makes it eligible, because tool execution then stays on your infrastructure.`, ko:`도구 실행이 자체 인프라에 머물므로 자체 호스팅 샌드박스를 쓰면 대상이 됨`},
       {t:`ZDR applies automatically once the team disables web search and web fetch for the agent.`, ko:`에이전트의 웹 검색과 웹 가져오기를 끄면 ZDR이 자동으로 적용됨`},
-      {t:`ZDR is not available for any agent, so the customer must use the claude.ai app instead.`, ko:`어떤 에이전트에도 ZDR이 없으므로 고객은 claude.ai 앱을 써야 함`}
+      {t:`Sessions are deleted when they end, so every Managed Agents deployment is eligible.`, ko:`세션은 끝나면 지워지므로 모든 Managed Agents 배포가 대상임`}
     ],
-    explain:{ good:`Managed Agents는 세션이 상태를 가진 자원이라 대화 기록이 지울 때까지 남으며, ZDR 대상은 자체 호스팅 환경뿐임.`,
-      wrongs:[`<b>B:</b> 세션은 끝나도 지울 때까지 남음.`,
+    explain:{ good:`Managed Agents는 세션이 상태를 가진 자원이라 대화 기록이 지울 때까지 서버에 남아 ZDR 대상이 아님. 예외는 에이전트·세션·기록을 모두 자체 인프라에 두는 자체 호스팅 Claude Managed Agents뿐임.`,
+      wrongs:[`<b>B:</b> 샌드박스만 자체 호스팅해도 대화 기록과 도구 결과는 Anthropic이 운영하는 Managed Agents 서비스로 감. 준수 범위와 보관 기간은 바뀌지 않음.`,
               `<b>C:</b> 도구 설정은 데이터 보존 여부를 바꾸지 않음.`,
-              `<b>D:</b> 자체 호스팅 환경과 Messages API 직접 사용 같은 선택지가 있음.`]},
+              `<b>D:</b> 세션은 끝나도 지울 때까지 남음.`]},
     principle:"원칙 ② 문서화된 API 의미" },
 
   { ts:"2.3", lvl:"기초",

@@ -188,7 +188,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
         <li>브라우저에서 API를 직접 부르면 키가 노출됨. 서버를 거치게 함. 세부: [[API 키 관리|d7l3]]</li>
         <li>보낼 때: 작업에 필요한 데이터만. 다른 사용자의 데이터, 비밀값, 내부 전용 정보는 빼기</li>
         <li>돌려줄 때: 사용자에게 보여 줄 결과만. 내부 도구 결과 원문이나 시스템 프롬프트는 그대로 내보내지 않음</li>
-        <li>Files API로 올린 파일은 사용자 단위가 아닌 작업 공간 단위. 그 작업 공간의 키면 누구의 파일이든 접근 가능하므로 사용자별 접근 통제는 앱이 맡음</li>
+        <li>Files API로 올린 파일은 사용자 단위가 아닌 작업 공간 단위. 그 작업 공간의 키면 누구의 파일이든 접근 가능하므로 사용자별 접근 통제는 앱이 맡음. file_id는 사용자에게 받지 않고 서버가 관리. 고객사 사이를 완전히 분리해야 하면 고객사마다 작업 공간을 나눔</li>
       </ul>
       <h4>② 세션과 스키마 결정</h4>
       <div class="tbl"><table>
@@ -225,7 +225,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
        {t:`Rename uploaded files with random names so that file_ids are harder to guess.`, ko:`file_id를 추측하기 어렵도록 올린 파일 이름을 무작위로 바꾸기`},
        {t:`Re-upload each contract on every question so that old file_ids expire quickly.`, ko:`질문할 때마다 계약서를 다시 올려 예전 file_id가 빨리 무효가 되게 하기`}
      ],
-     explain:{ good:`Files API의 파일은 작업 공간 단위로 접근되고 사용자 단위로 나뉘지 않음. 고객사별 접근 통제는 앱이 맡아야 하며, API를 부르기 전 서버에서 소유권을 확인하는 것이 경계를 지키는 방법임.`,
+     explain:{ good:`Files API의 파일은 작업 공간 단위로 접근되고 사용자 단위로 나뉘지 않음. 고객사별 접근 통제는 앱이 맡아야 하며, API를 부르기 전 서버에서 소유권을 확인하는 것이 경계를 지키는 방법임. 더 나아가 file_id는 서버가 관리하고, 완전한 분리가 필요하면 고객사마다 작업 공간을 나눔.`,
        wrongs:[`<b>B:</b> 모델은 누가 어느 고객사인지 확인할 수 없음. 통제가 아니라 부탁임.`,
                `<b>C:</b> 파일 이름은 file_id와 관계없고, 추측을 어렵게 해도 권한 확인을 대신하지 못함.`,
                `<b>D:</b> 비용만 늘고 접근 통제는 여전히 없음.`]},
@@ -469,14 +469,14 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
       q:`A company's managed settings deny network access tools for all developers. One developer adds an allow rule for the same tool to their user settings, and another adds it to the project's shared settings. What happens?`,
       ko:`회사의 관리 설정이 모든 개발자에게 네트워크 접근 도구를 거부함. 한 개발자는 같은 도구에 대한 허용 규칙을 사용자 설정에, 다른 개발자는 프로젝트 공유 설정에 추가함. 어떻게 되는가?`,
       opts:[
-        {t:`The tool stays denied, because managed settings take precedence over every other level.`, ko:`도구는 계속 거부됨. 관리 설정이 다른 모든 단계보다 우선하기 때문`, ok:true},
+        {t:`The tool stays denied, because a deny rule wins over allow rules set at any level.`, ko:`도구는 계속 거부됨. 거부 규칙은 어느 단계의 허용 규칙보다도 우선하기 때문`, ok:true},
         {t:`The project rule wins, because shared project settings override managed settings.`, ko:`프로젝트 규칙이 이김. 공유 프로젝트 설정이 관리 설정을 덮어쓰기 때문`},
         {t:`The user rule wins for that developer only.`, ko:`그 개발자에게만 사용자 규칙이 이김`},
         {t:`Claude Code refuses to start until the conflicting rules are removed.`, ko:`충돌하는 규칙을 지울 때까지 Claude Code가 시작되지 않음`}
       ],
-      explain:{ good:`설정 우선순위는 관리 설정, 명령줄, 로컬 프로젝트, 공유 프로젝트, 사용자 순임. 조직이 배포한 관리 설정은 개인이나 프로젝트 설정으로 바꿀 수 없음.`,
-        wrongs:[`<b>B:</b> 공유 프로젝트 설정은 관리 설정보다 아래 단계임.`,
-                `<b>C:</b> 사용자 설정은 가장 아래 단계임.`,
+      explain:{ good:`권한 규칙 목록은 단계 사이에서 덮어쓰지 않고 합쳐지며, 판단은 거부 → 확인 → 허용 순서라 어느 단계에 있든 거부 규칙이 이김. 관리 설정의 거부는 개인이나 프로젝트 설정으로 풀 수 없음.`,
+        wrongs:[`<b>B:</b> 허용 규칙은 거부 규칙에 예외를 만들 수 없음.`,
+                `<b>C:</b> 어느 단계의 허용 규칙도 거부 규칙을 넘지 못함.`,
                 `<b>D:</b> 충돌은 우선순위로 정리되며 시작을 막지 않음.`]},
       principle:"원칙 ③ 원인 층 찾기" },
 

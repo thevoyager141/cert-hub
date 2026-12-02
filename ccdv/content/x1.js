@@ -10,7 +10,7 @@ window.CCAO_EXTRA.push(
       {t:`A single Messages API call with all of the work packed into one prompt.`, ko:`모든 작업을 한 프롬프트에 담은 Messages API 호출 한 번`},
       {t:`A Batches API job that resubmits the conversation every few minutes.`, ko:`몇 분마다 대화를 다시 제출하는 Batches API 작업`}
     ],
-    explain:{ good:`Managed Agents는 샌드박스 실행 환경과 세션을 Anthropic이 관리하므로 인프라 없이 장시간 에이전트를 돌릴 수 있음. ZDR이 필요하면 자체 호스팅 환경을 검토해야 하지만 이 경우는 요구가 없음.`,
+    explain:{ good:`Managed Agents는 샌드박스 실행 환경과 세션을 Anthropic이 관리하므로 인프라 없이 장시간 에이전트를 돌릴 수 있음. ZDR이 필요하면 서비스 전체를 자체 인프라에서 운영하는 자체 호스팅 Claude Managed Agents를 검토해야 하지만 이 경우는 요구가 없음.`,
       wrongs:[`<b>B:</b> 인프라를 운영하지 않겠다는 요구와 맞지 않음.`,
               `<b>C:</b> 명령 실행, 샌드박스, 세션 유지가 없음.`,
               `<b>D:</b> 배치는 비동기 대량 처리용이며 상호작용 세션이 아님.`]},
@@ -57,7 +57,7 @@ window.CCAO_EXTRA.push(
     ],
     explain:{ good:`권한 판단에서 훅의 allow는 거부·확인 규칙을 건너뛰지 않음. 거부 규칙이 그대로 이기므로, 원하는 범위가 허용되도록 거부 규칙 자체를 좁혀야 함.`,
       wrongs:[`<b>B:</b> PreToolUse 훅은 먼저 실행되며, PostToolUse는 실행 뒤라 허용 판단에 쓰이지 않음.`,
-              `<b>C:</b> defer는 결정을 넘기는 값이며 거부 규칙을 이기지 못함.`,
+              `<b>C:</b> defer는 호출을 멈춰 두고 호출한 프로그램이 나중에 이어 가게 하는 값이며, 거부 규칙을 이기지 못함.`,
               `<b>D:</b> 거부 규칙은 bypassPermissions를 포함한 모든 모드에서 적용됨.`]},
     principle:"원칙 ① 결정적 통제" },
 

@@ -94,7 +94,7 @@ window.CCAO.p1 = { id:"p1", lessons:[
       </table></div>
       <h4>③ 선택 기준</h4>
       <ul>
-        <li>데이터 보관 규정이 엄격함: Managed Agents는 세션 기록이 서버에 남음. 무보관(ZDR) 대상이 아니며 자체 호스팅 샌드박스만 예외</li>
+        <li>데이터 보관 규정이 엄격함: Managed Agents는 세션 기록이 서버에 남음. 무보관(ZDR) 대상이 아님. 예외는 서비스 전체를 자체 인프라에서 운영하는 자체 호스팅 Claude Managed Agents뿐. 샌드박스만 자체 호스팅하면 기록은 그대로 Anthropic 서비스에 남음</li>
         <li>반복 실행의 단계마다 사람 승인이나 자체 검증을 끼워야 함: 직접 운영하는 실행 구조가 유리</li>
         <li>몇 시간씩 도는 작업을 서버 관리 없이 돌려야 함: Managed Agents</li>
       </ul>
@@ -291,7 +291,7 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
         <tr><td><code>end_turn</code></td><td>자연스럽게 답을 마침</td><td>종료</td></tr>
         <tr><td><code>max_tokens</code></td><td>출력 한도에 걸려 잘림</td><td>잘린 것으로 처리. 한도를 올리거나 이어서 생성</td></tr>
         <tr><td><code>pause_turn</code></td><td>서버 도구 반복이 횟수 한도에 걸림</td><td>받은 내용을 그대로 다시 보내 이어서 진행</td></tr>
-        <tr><td><code>refusal</code></td><td>Claude가 응답을 거절</td><td>거절로 처리. 같은 요청 반복 금지</td></tr>
+        <tr><td><code>refusal</code></td><td>Claude가 응답을 거절</td><td><code>stop_details</code>로 범주 확인. 같은 요청을 대체 모델로 재시도. <code>reasoning_extraction</code>이면 프롬프트 수정</td></tr>
       </table></div>
       <p class="cap">출처: <a href="https://platform.claude.com/docs/ko/build-with-claude/handling-stop-reasons" target="_blank" rel="noopener">중지 이유 처리 ↗</a>, <a href="https://platform.claude.com/docs/ko/agents-and-tools/tool-use/handle-tool-calls" target="_blank" rel="noopener">도구 호출 처리 ↗</a></p>
       <div class="callout">📖 <b>용어 카드</b>
@@ -309,7 +309,7 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
         <tr><td>첫 도구 결과를 받은 뒤 작업이 끝남</td><td>반복 구조 자체</td><td>도구 결과를 돌려준 뒤 다시 모델을 부르는 반복</td></tr>
         <tr><td>하위 작업의 중간 기록이 주 대화를 채워 후반 품질이 떨어짐</td><td>하위 에이전트 분리</td><td>하위 작업을 하위 에이전트로. 주 대화에는 요약만</td></tr>
         <tr><td>다음 세션에서 앞서 정한 결정을 모름</td><td>메모리</td><td>세션 재개, 메모리 도구나 외부 저장소에 결정 기록</td></tr>
-        <tr><td>긴 작업 후반에 초기 지시를 놓침</td><td>컨텍스트 윈도우 관리</td><td>압축, 오래된 도구 결과 지우기, 새 세션 시작</td></tr>
+        <tr><td>긴 작업 후반에 초기 지시를 놓침</td><td>컨텍스트 윈도우 관리</td><td>압축, 서버 쪽 컨텍스트 편집(<code>clear_tool_uses</code>)으로 오래된 도구 결과 정리, 새 세션 시작</td></tr>
         <tr><td>도구 결과가 엉뚱한 요청에 연결됨</td><td>요청과 결과 짝 맞추기</td><td>결과마다 맞는 <code>tool_use_id</code></td></tr>
       </table></div>
       <h4>② 메모리의 범위</h4>
@@ -346,12 +346,12 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
      ko:`리서치 에이전트가 질문마다 웹 페이지 수십 개를 읽음. 트레이스를 보면 페이지마다 전체 본문이 주 대화에 남아 있고, 세션 후반의 답변은 사용자가 처음에 밝힌 제약을 무시함. 에이전트는 사용자의 제약을 유지하면서 출처가 달린 짧은 요약을 만들어야 함. 원인을 가장 잘 해결하는 변경 두 가지는 무엇인가? (두 개 선택)`,
      opts:[
        {t:`Delegate page reading to a subagent that returns only the relevant findings with their sources.`, ko:`페이지 읽기를 하위 에이전트에 맡기고 관련 내용과 출처만 돌려받기`, ok:true},
-       {t:`Clear old tool results from the context once they have been summarized.`, ko:`요약이 끝난 오래된 도구 결과를 컨텍스트에서 지우기`, ok:true},
+       {t:`Use context editing to clear old tool results once they have been summarized.`, ko:`컨텍스트 편집으로 요약이 끝난 오래된 도구 결과 정리하기`, ok:true},
        {t:`Repeat the user's constraints in every tool description.`, ko:`사용자 제약을 모든 도구 설명에 반복해서 적기`},
        {t:`Raise max_tokens so that the final answer has room to mention every constraint.`, ko:`최종 답에 모든 제약을 언급할 여유가 있도록 max_tokens 올리기`},
        {t:`Lower the effort level so that the agent reads fewer pages.`, ko:`에이전트가 페이지를 덜 읽도록 노력 수준 낮추기`}
      ],
-     explain:{ good:`원인은 도구 결과가 주 대화에 쌓여 앞부분 지시가 묻힌 것임. 하위 에이전트는 자기 컨텍스트에서 페이지를 읽고 요약만 돌려주며, 이미 쓴 도구 결과를 지우면 컨텍스트가 다시 가벼워짐.`,
+     explain:{ good:`원인은 도구 결과가 주 대화에 쌓여 앞부분 지시가 묻힌 것임. 하위 에이전트는 자기 컨텍스트에서 페이지를 읽고 요약만 돌려주며, 컨텍스트 편집으로 이미 쓴 도구 결과를 정리하면 컨텍스트가 다시 가벼워짐. 앱이 이전 도구 결과를 직접 고쳐 쓰면 최신 모델에서는 그 뒤의 사고 블록이 무효가 되므로 서버 쪽 기능을 씀.`,
        wrongs:[`<b>C:</b> 도구 설명이 길어져 컨텍스트가 더 늘어남. 쌓인 페이지 본문은 그대로임.`,
                `<b>D:</b> 출력 한도는 입력 쪽 컨텍스트 과부하와 관계없음.`,
                `<b>E:</b> 읽는 양이 줄어 품질이 떨어질 수 있고, 남은 결과가 쌓이는 구조는 그대로임.`]},

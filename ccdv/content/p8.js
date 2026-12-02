@@ -262,7 +262,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
         <tr><td>여러 앱과 클라이언트가 같은 외부 시스템에 연결</td><td>MCP 서버</td></tr>
       </table></div>
       <ul>
-        <li>스킬은 필요할 때만 본문을 불러와 평소 컨텍스트를 적게 씀. 스킬 하나를 Claude Code, Claude 앱, API에서 함께 씀</li>
+        <li>스킬은 필요할 때만 본문을 불러와 평소 컨텍스트를 적게 씀. 같은 SKILL.md 형식을 Claude Code, Claude 앱, API에서 쓰지만 자동으로 동기화되지 않아 쓰는 곳마다 따로 올림</li>
         <li>MCP 서버는 한 번 만들면 Claude Code, Claude 앱, Agent SDK 등 여러 클라이언트에서 재사용</li>
         <li>같은 기능을 두 방식으로 중복 제공하면 Claude가 무엇을 쓸지 헷갈림</li>
       </ul>

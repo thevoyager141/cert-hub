@@ -216,7 +216,7 @@ window.CCAO.p6 = { id:"p6", lessons:[
      html:`<h4>① 구조화된 출력에서도 스키마가 깨지는 경우</h4>
       <div class="tbl"><table>
         <tr><th>경우</th><th>신호</th><th>처리</th></tr>
-        <tr><td>거절</td><td><code>stop_reason: "refusal"</code>. 상태 200, 토큰 비용 청구</td><td>스키마 파싱 전에 중지 이유 확인. 거절 경로로 처리</td></tr>
+        <tr><td>거절</td><td><code>stop_reason: "refusal"</code>. 상태 200. 출력 전 거절은 일부 범주(bio, frontier_llm, reasoning_extraction)만 청구, 출력 중 거절은 받은 만큼 청구</td><td>스키마 파싱 전에 중지 이유 확인. 거절 경로로 처리</td></tr>
         <tr><td>출력 한도 도달</td><td><code>stop_reason: "max_tokens"</code></td><td>불완전한 JSON. 한도를 올려 다시 요청</td></tr>
         <tr><td>enum 대소문자</td><td>정상 종료지만 값의 대문자 위치가 다를 수 있음</td><td>비교할 때 대소문자를 맞추거나 정규화</td></tr>
       </table></div>
