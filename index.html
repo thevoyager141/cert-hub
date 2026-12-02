@@ -288,7 +288,7 @@ footer a{color:var(--muted)}
 <main><div class="wrap" id="view"></div></main>
 <footer><div class="wrap">
   <span>비공식 학습 도구 · 시험 정보 출처: Anthropic Partner Academy 공식 안내 (2026년 11월 18일 확인)</span>
-  <span><a href="https://thevoyager141.github.io/ccaf-academy/" target="_blank" rel="noopener">Claude 설계자 과정 (CCAR-F) ↗</a> · <a id="aoFoot" href="https://thevoyager141.github.io/ccao-academy/" target="_blank" rel="noopener">Claude 활용 과정 (CCAO-F) ↗</a> · WMBB · CLAUDE PARTNER NETWORK</span>
+  <span><a href="https://thevoyager141.github.io/ccaf-academy/" target="_blank" rel="noopener">Claude 설계자 과정 (CCAR-F) ↗</a> · <a id="aoFoot" href="https://thevoyager141.github.io/ccao-academy/" target="_blank" rel="noopener">Claude 활용 과정 (CCAO-F) ↗</a> · <a id="dvFoot" href="https://thevoyager141.github.io/cert-hub/ccdv/" target="_blank" rel="noopener">Claude 개발자 과정 (CCDV-F) ↗</a> · WMBB · CLAUDE PARTNER NETWORK</span>
 </div></footer>
 
 <script>
@@ -306,8 +306,8 @@ function dday(s){ var n = Math.round((pd(s) - pd(today())) / DAY); return n === 
 function addD(s, n){ return fd(pd(s) + n * DAY); }
 
 var P = 'https://anthropic-partners.skilljar.com/';
-var AO_SITE = 'https://thevoyager141.github.io/ccao-academy/', AF_SITE = 'https://thevoyager141.github.io/ccaf-academy/';
-try { document.getElementById('aoFoot').href = AO_SITE; } catch(e){}
+var AO_SITE = 'https://thevoyager141.github.io/ccao-academy/', AF_SITE = 'https://thevoyager141.github.io/ccaf-academy/', DV_SITE = 'https://thevoyager141.github.io/cert-hub/ccdv/';
+try { document.getElementById('aoFoot').href = AO_SITE; document.getElementById('dvFoot').href = DV_SITE; } catch(e){}
 var GUIDE_DAY = '2026-11-17', REVAMP_DAY = '2026-12-07';
 /* 공개 사이트(github.io)에서는 숨기는 개인 일정: 강의 시작 전 CCAO-F·CCDV-F 합격 필요 */
 var PRIVATE = !/github\.io$/.test(location.hostname), TEACH_DAY = '2027-01-09', TEACH_NEED = { ao:true, dv:true };
@@ -445,10 +445,10 @@ var MATS = {
   ],
   dv: [
     { id:'guide', t:'시험 가이드 (12/7 적용)', d:['출제 단원, 단원별 비중, 평가 항목, 샘플 문제를 담은 공식 문서', '11/17 공개', '단원별 정리: Cert Guidance 탭'], w:'공개됨', u:BYK.dv.gNew },
-    { id:'base', t:'CCDV-F 개발 기초 레슨', d:['터미널, JSON, API, git 기초', '개발 경험이 없으면 가장 먼저 볼 자료'], w:'공개 예정', u:null },
+    { id:'base', t:'CCDV-F 개발 기초 레슨', d:['터미널, JSON, API, git 기초', '개발 경험이 없으면 가장 먼저 볼 자료', 'Claude 개발자 과정의 PART B'], w:'지금 가능', u:DV_SITE },
     { id:'path', t:'Claude Developer 학습 경로', m:'10개 강좌 + 선택 강좌 · 약 8시간', d:['Developer용 공식 학습 경로', 'Claude Platform 101, Claude Code, MCP·Skills·하위 에이전트 입문 포함'], w:'지금 가능', u:P+'path/claude-developer' },
     { id:'prep', t:'CCDV-F Prep Course', m:'5개 모듈 · 약 13시간', d:['시험 범위를 순서대로 다루는 공식 준비 과정', '모듈 목록은 11/17 이전과 같음 (11/18 확인)', ['새 가이드에서 비중이 커진 단원', ['Claude Code (3.1→8%): 3번 모듈', '평가·테스트·디버깅 (2.6→10%): 4번 모듈']]], w:'지금 가능 · 핵심', u:BYK.dv.prep },
-    { id:'prac', t:'CCDV-F 연습 문제·모의고사', d:['새 가이드 기준 영어 연습 문제와 모의고사'], w:'공개 예정', u:null }
+    { id:'prac', t:'Claude 개발자 과정', d:['새 시험 가이드(12/7 적용) 기준 CCDV-F 학습 사이트', ['구성', ['8개 단원 레슨', '영어 연습 문제', '70문항 모의고사']]], w:'지금 가능', u:DV_SITE }
   ],
   arp: [
     { id:'guide', t:'시험 가이드 (12/7 적용)', d:['출제 단원, 단원별 비중, 평가 항목, 샘플 문제를 담은 공식 문서', '11/17 공개', '단원별 정리: Cert Guidance 탭'], w:'공개됨', u:BYK.arp.gNew },
@@ -885,8 +885,8 @@ var SITES = [
     d:['새 시험 가이드(12/7 적용) 기준', '6개 단원(D1~D6) 레슨', '영어 연습 문제와 문장별 한국어 번역', '70문항 · 120분 모의고사'] },
   { code:'CCAR-F', full:'Claude Certified Architect – Foundations', cc:'--accent', name:'Claude 설계자 과정', u:AF_SITE,
     d:['출제 영역별 레슨과 AI 이해 기초 파트', '영어 연습 문제와 문장별 한국어 번역', '60문항 · 120분 모의고사', 'CCAR-P 가이드가 전제 지식으로 보는 범위'] },
-  { code:'CCDV-F', full:'Claude Certified Developer – Foundations', cc:'--c-dv', name:null,
-    d:['새 시험 가이드(12/7 적용) 기준으로 제작 예정'] },
+  { code:'CCDV-F', full:'Claude Certified Developer – Foundations', cc:'--c-dv', name:'Claude 개발자 과정', u:DV_SITE,
+    d:['새 시험 가이드(12/7 적용) 기준', '8개 단원(D1~D8) 레슨과 개발 기초 파트', '영어 연습 문제와 문장별 한국어 번역', '70문항 · 120분 모의고사'] },
   { code:'CCAR-P', full:'Claude Certified Architect – Professional', cc:'--c-arp', name:null,
     d:['새 시험 가이드(12/7 적용) 기준으로 제작 예정', ['전제 지식인 CCAR-F 범위: Claude 설계자 과정', AF_SITE]] }
 ];
