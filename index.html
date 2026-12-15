@@ -92,6 +92,7 @@ p{margin:0}
 
 /* exam cards */
 .exams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.exams.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ex{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--cc);border-radius:0 0 10px 10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .ex-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .ex-hd b{font-size:16px;color:var(--cc)}
@@ -182,7 +183,7 @@ ul.bl li::marker{color:var(--faint)}
 .lead2{display:block}
 
 /* guidance */
-.gsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gsw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .gsw button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 12px;text-align:left;font:inherit;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;line-height:1.35;border-top:3px solid var(--cc)}
 .gsw button b{font-size:15px;color:var(--cc)}
 .gsw button span{font-size:12px;color:var(--muted)}
@@ -252,7 +253,7 @@ footer a{color:var(--muted)}
   .nav{width:100%}
   .nav button{flex:1;padding:6px 8px;min-width:0}
   .nav button b{font-size:12.5px}
-  .exams,.exams.sites,.esl{grid-template-columns:minmax(0,1fr)}
+  .exams,.exams.two,.exams.sites,.esl{grid-template-columns:minmax(0,1fr)}
   .mi{grid-template-columns:22px minmax(0,1fr)}
   .mi .w{grid-column:2;text-align:left;padding-top:0}
   .cur{grid-column:1 / -1}
@@ -262,7 +263,7 @@ footer a{color:var(--muted)}
   .dr .sk{order:4}
   .gx-hd a{margin-left:0}
   .ci .chip{grid-column:2;justify-self:start}
-  .gsw{gap:4px}
+  .gsw{gap:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .gsw button{padding:7px 8px}
   .gsw button b{font-size:13.5px}
   .gsw button span{font-size:11px}
@@ -318,7 +319,10 @@ var EXAMS = [
   { k:'dv', code:'CCDV-F', name:'Developer – Foundations', def:'2026-12-23', cc:'--c-dv', facts:'70문항(채점 60) · 120분 · $125', factsOld:'53문항 · 120분 · $125', gNew:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf', gOld:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf',
     reg:P+'claude-certified-developer-foundations-certification', prep:P+'path/claude-certified-developer-foundations' },
   { k:'arp', code:'CCAR-P', name:'Architect – Professional', def:'2027-03-03', cc:'--c-arp', facts:'70문항(채점 60) · 120분 · $175', factsOld:'63문항 · 120분 · $175', gNew:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf', gOld:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf',
-    reg:P+'claude-certified-architect-professional-certification', prep:P+'path/claude-certified-architect-professional' }
+    reg:P+'claude-certified-architect-professional-certification', prep:P+'path/claude-certified-architect-professional' },
+  /* CCAR-F: 12/7 개편 대상인 위 세 시험과 따로 정리. 시험 가이드 1.0판(2026년 7월 적용) 기준. 응시일 기본값 없음(def:null) */
+  { k:'arf', code:'CCAR-F', name:'Architect – Foundations', def:null, cc:'--accent', facts:'60문항 · 120분 · $125', base:'시험 가이드 1.0판 (2026년 7월 적용)', gLabel:'시험 가이드 PDF (1.0판, 2026년 7월 적용)', gNew:'https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf',
+    reg:P+'claude-certified-architect-foundations-certification' }
 ];
 var BYK = {}; EXAMS.forEach(function(e){ BYK[e.k] = e; });
 /* 공식 학습 경로·Prep Course 커리큘럼과 강좌 설명 (Partner Academy, 2026-11-18 재확인). later = Prep Course 모듈 */
@@ -435,6 +439,7 @@ var CUR = {
       L('Team Enablement & Operational Productivity', '45분', '팀 설정과 도입, 스킬 배포, 비용 통제, AI 도구 사용과 코드 검토 기준, 디버깅 지원과 팀 자립', PAR + 'developer-productivity-enablement', '5번') ] }
   ]
 };
+CUR['arf:path'] = CUR['arp:path'];
 function curCount(key){ var n = 0, l = 0; (CUR[key] || []).forEach(function(g){ g.c.forEach(function(x){ n++; if (x.later) l++; }); }); return { n:n, later:l, now:n - l }; }
 var MATS = {
   ao: [
@@ -456,6 +461,11 @@ var MATS = {
     { id:'api', t:'Building with the Claude API · RAG·Agents 부분', d:['검색 기반 답변(RAG)과 에이전트 구성 실습'], w:'지금 가능', u:P+'claude-with-the-anthropic-api' },
     { id:'prep', t:'CCAR-P Prep Course', m:'5개 모듈 · 약 12시간', d:['시험 범위를 순서대로 다루는 공식 준비 과정', '모듈 목록은 11/17 이전과 같음 (11/18 확인)'], w:'지금 가능 · 핵심', u:BYK.arp.prep },
     { id:'prac', t:'CCAR-P 연습 문제·모의고사', d:['새 가이드 기준 영어 연습 문제와 모의고사'], w:'공개 예정', u:null }
+  ],
+  arf: [
+    { id:'guide', t:'시험 가이드 (1.0판)', d:['출제 단원, 단원별 비중, 평가 항목, 시나리오 6개, 샘플 문제 12개를 담은 공식 문서', '2026년 7월 적용', '단원별 정리: Cert Guidance 탭'], w:'공개됨', u:BYK.arf.gNew },
+    { id:'path', t:'Claude Architect 학습 경로', m:'11개 강좌 + 선택 강좌 · 약 9시간', d:['CCAR-F(Architect – Foundations)용 공식 학습 경로', 'Claude Platform 101, Claude Code 101, MCP·하위 에이전트 입문 포함'], w:'지금 가능', u:P+'path/claude-architect' },
+    { id:'acad', t:'Claude 설계자 과정', d:['CCAR-F 학습 사이트', ['구성', ['출제 영역별 레슨과 AI 이해 기초 파트', '영어 연습 문제', '60문항 모의고사']]], w:'지금 가능', u:AF_SITE }
   ]
 };
 
@@ -700,6 +710,75 @@ var GX = {
         docs:[['Prep Course 5번 모듈: Team Enablement & Operational Productivity', PAR + 'developer-productivity-enablement'], ['Claude Code docs: create a plugin marketplace', CCD + 'plugins/create-marketplace'], ['Claude Code docs: managed settings', CCD + 'managed-settings'], ['Claude Code docs: permission modes', CCD + 'permission-modes'], ['Claude Code docs: GitHub Actions', CCD + 'github-actions']],
         doit:[['팀 작업 1개를 플러그인으로 묶어 마켓플레이스로 공유', CCD + 'plugins/create-marketplace', 'r']],
         prac:[] }
+    ] },
+
+  arf:{
+    abbr:[['CC','Claude Certified'],['AR','Architect'],['F','Foundations']],
+    about:[
+      ['대상', ['Claude로 운영 환경용 애플리케이션을 설계·구현하는 솔루션 아키텍트', '보통 Claude API, Agent SDK, Claude Code, MCP 실무 6개월 이상']],
+      ['평가 내용', ['실제 구현에서 생기는 트레이드오프 판단', 'Agent SDK로 에이전트와 여러 에이전트 시스템 구성', 'Claude Code를 팀 작업 흐름과 CI/CD에 맞게 설정', 'MCP 도구·리소스 인터페이스 설계', '구조화된 출력을 안정적으로 내는 프롬프트 설계', '컨텍스트 관리, 에스컬레이션, 오류 처리']],
+      ['사용 환경', ['Claude Agent SDK', 'Claude Code (CLAUDE.md, Skills, plan mode, CI/CD)', 'Claude API (tool use, Message Batches API)', 'Model Context Protocol (MCP)']],
+      ['출제 시나리오', ['시험마다 6개 중 4개가 무작위로 나옴', ['시나리오 6개', ['고객 지원 해결 에이전트', 'Claude Code로 코드 생성', '여러 에이전트 리서치 시스템', '개발자 생산성 도구', 'CI/CD에 넣은 Claude Code', '구조화된 데이터 추출']]]]
+    ],
+    pre:'가이드에 명시 없음 (Claude API, Agent SDK, Claude Code, MCP 실무 6개월 이상 경험자 대상)',
+    items:['60문항'],
+    format:['객관식 (단일·복수 선택)', '문항마다 고를 답 개수 표시', '시나리오 6개 중 4개가 무작위로 출제'],
+    doms:[
+      { c:'D1', en:'Agentic Architecture & Orchestration', ko:'에이전트 아키텍처와 오케스트레이션', p:27, pg:5,
+        sk:[
+          ['1.1 Agentic Loops', 'stop_reason · tool_use · end_turn · tool results in history', 'stop_reason이 tool_use면 도구를 실행해 결과를 대화에 넣고 이어 가고, end_turn이면 종료. 응답 문장이나 반복 횟수 상한으로 종료를 판단하지 않기'],
+          ['1.2 Coordinator-Subagent Orchestration', 'hub-and-spoke · isolated context · task decomposition · iterative refinement', '코디네이터가 질의에 맞춰 하위 에이전트를 고르고 범위를 나눠 맡김. 종합 결과의 빈틈을 보고 다시 맡기기. 하위 에이전트 사이 소통은 코디네이터를 거치게'],
+          ['1.3 Subagent Invocation and Context Passing', 'Task tool · allowedTools · AgentDefinition · parallel Task calls', '하위 에이전트는 부모 컨텍스트를 물려받지 않으므로 필요한 결과를 프롬프트에 직접 넣기. 한 응답에서 Task를 여러 번 불러 병렬 실행'],
+          ['1.4 Workflow Enforcement and Handoff', 'programmatic prerequisites · hooks · structured handoff summary', '반드시 지켜야 하는 순서는 프롬프트 대신 코드로 강제 (예: 본인 확인 전 환불 차단). 사람에게 넘길 때 고객 정보·원인·권장 조치를 정리한 요약 전달'],
+          ['1.5 Agent SDK Hooks', 'PostToolUse · tool call interception · data normalization', '도구 결과를 모델이 보기 전에 형식 통일. 정책을 어기는 도구 호출(예: 한도 초과 환불)을 막고 다른 흐름으로 보내기'],
+          ['1.6 Task Decomposition Strategies', 'prompt chaining · dynamic decomposition · per-file and cross-file passes', '예측 가능한 검토는 순서가 정해진 단계로 진행. 열린 조사는 중간 결과에 따라 하위 작업을 만들며 진행'],
+          ['1.7 Session State, Resumption, and Forking', '--resume · fork_session · stale tool results · structured summary', '이전 컨텍스트가 유효하면 세션 이어 가기. 도구 결과가 낡았으면 요약을 넣고 새로 시작. 두 접근을 갈라서 비교할 때는 fork_session']],
+        docs:[['Agent SDK overview', CCD + 'agent-sdk/overview'], ['Agent SDK: agent loop', CCD + 'agent-sdk/agent-loop'], ['Agent SDK: subagents', CCD + 'agent-sdk/subagents'], ['Agent SDK: hooks', CCD + 'agent-sdk/hooks'], ['Agent SDK: sessions', CCD + 'agent-sdk/sessions'], ['Handling stop reasons', DOC + 'build-with-claude/handling-stop-reasons'], ['Building effective agents (Anthropic 엔지니어링 글)', ENG + 'building-effective-agents']],
+        doit:[['연습 1: 에스컬레이션 판단이 들어간 여러 도구 에이전트 만들기', pg('arf', 24), 'g'], ['연습 4: 여러 에이전트 리서치 파이프라인 설계와 디버깅', pg('arf', 26), 'g']],
+        prac:[['샘플 문제 1: 12% 사례에서 get_customer를 건너뛰고 주문을 조회하는 에이전트', pg('arf', 27), 'g'], ['샘플 문제 7: 코디네이터가 주제를 좁게 나눠 빠진 조사 범위', pg('arf', 30), 'g']] },
+      { c:'D2', en:'Tool Design & MCP Integration', ko:'도구 설계와 MCP 통합', p:18, pg:9,
+        sk:[
+          ['2.1 Tool Interfaces and Descriptions', 'tool descriptions · input formats · boundaries · overlapping tools', '도구 설명에 목적, 입력 형식, 예시, 경계를 적어 비슷한 도구와 구분. 겹치는 도구는 이름을 바꾸거나 용도별로 나누기'],
+          ['2.2 Structured Error Responses for MCP Tools', 'isError · errorCategory · isRetryable · empty result vs access failure', '일시 오류, 입력 오류, 업무 규칙 위반, 권한 오류를 구분하고 다시 시도할 수 있는지와 함께 반환. 결과가 없는 정상 조회와 접근 실패 구분'],
+          ['2.3 Tool Distribution and tool_choice', 'scoped tool access · auto · any · forced tool selection', '에이전트마다 역할에 필요한 도구만 주기. tool_choice로 도구 호출을 보장하거나 특정 도구를 먼저 부르게 강제'],
+          ['2.4 MCP Server Integration', '.mcp.json · ~/.claude.json · environment variable expansion · MCP resources', '팀이 함께 쓰는 서버는 프로젝트 범위, 개인 실험용은 사용자 범위에 설정. 인증 토큰은 환경 변수로 전달. 목록성 내용은 MCP 리소스로 제공'],
+          ['2.5 Built-in Tools', 'Read · Write · Edit · Bash · Grep · Glob', '내용 검색은 Grep, 파일 이름 패턴은 Glob, 부분 수정은 Edit. Edit가 고유한 문자열을 못 찾으면 Read 후 Write']],
+        docs:[['Define tools', DOC + 'agents-and-tools/tool-use/define-tools'], ['Tool use overview', DOC + 'agents-and-tools/tool-use/overview'], ['Writing tools for agents (Anthropic 엔지니어링 글)', ENG + 'writing-tools-for-agents'], ['Claude Code docs: MCP', CCD + 'mcp'], ['MCP docs: build a server', MCPD + 'docs/develop/build-server'], ['Claude Code docs: tools reference', CCD + 'tools-reference']],
+        doit:[['연습 1: 에스컬레이션 판단이 들어간 여러 도구 에이전트 만들기', pg('arf', 24), 'g'], ['연습 2: 팀 개발 흐름에 맞춘 Claude Code 설정', pg('arf', 25), 'g'], ['연습 4: 여러 에이전트 리서치 파이프라인 설계와 디버깅', pg('arf', 26), 'g']],
+        prac:[['샘플 문제 2: 주문 문의에 get_customer를 부르는 에이전트와 짧은 도구 설명', pg('arf', 27), 'g'], ['샘플 문제 9: 종합 에이전트의 사실 확인 때문에 늘어난 왕복 횟수', pg('arf', 31), 'g']] },
+      { c:'D3', en:'Claude Code Configuration & Workflows', ko:'Claude Code 설정과 워크플로', p:20, pg:12,
+        sk:[
+          ['3.1 CLAUDE.md Hierarchy and Organization', 'user / project / directory level · @import · .claude/rules/ · /memory', '사용자·프로젝트·디렉터리 수준 CLAUDE.md의 적용 범위 구분. 팀 공통 지침은 프로젝트 수준에 두기. 큰 파일은 @import와 .claude/rules/로 나누기'],
+          ['3.2 Custom Slash Commands and Skills', '.claude/commands/ · .claude/skills/ · context: fork · allowed-tools · argument-hint', '팀 공용 명령은 프로젝트 저장소에, 개인용은 홈 디렉터리에 두기. 출력이 긴 스킬은 context: fork로 분리하고 allowed-tools로 도구 제한'],
+          ['3.3 Path-Specific Rules', 'YAML frontmatter paths · glob patterns · conditional loading', '여러 디렉터리에 흩어진 파일(예: 테스트 파일)의 규칙은 glob 패턴을 쓴 .claude/rules/ 파일에 두고 해당 파일을 고칠 때만 불러오기'],
+          ['3.4 Plan Mode vs Direct Execution', 'plan mode · direct execution · Explore subagent', '여러 파일에 걸치거나 구조 결정이 필요한 작업은 plan mode. 범위가 분명한 작은 수정은 바로 실행. 긴 탐색은 Explore 하위 에이전트로 분리'],
+          ['3.5 Iterative Refinement', 'input/output examples · test-driven iteration · interview pattern', '설명만으로 결과가 흔들리면 입력·출력 예시 2~3개 제시. 테스트를 먼저 쓰고 실패 결과로 고치기. 서로 얽힌 문제는 한 메시지에, 독립된 문제는 차례로 처리'],
+          ['3.6 CI/CD Integration', '-p / --print · --output-format json · --json-schema · independent review instance', 'CI에서는 -p로 비대화형 실행. 결과를 JSON 스키마로 받아 PR 댓글에 사용. 코드를 만든 세션과 다른 인스턴스로 검토']],
+        docs:[['Claude Code docs: memory (CLAUDE.md)', CCD + 'memory'], ['Claude Code docs: skills', CCD + 'skills'], ['Claude Code docs: permission modes', CCD + 'permission-modes'], ['Claude Code docs: subagents', CCD + 'sub-agents'], ['Claude Code docs: headless', CCD + 'headless'], ['Claude Code docs: CLI reference', CCD + 'cli-reference'], ['Claude Code docs: GitHub Actions', CCD + 'github-actions']],
+        doit:[['연습 2: 팀 개발 흐름에 맞춘 Claude Code 설정', pg('arf', 25), 'g']],
+        prac:[['샘플 문제 4: 모든 팀원이 쓰는 /review 명령 파일을 둘 위치', pg('arf', 28), 'g'], ['샘플 문제 5: 모놀리식 애플리케이션을 마이크로서비스로 나누는 작업의 진행 방식', pg('arf', 29), 'g'], ['샘플 문제 6: 코드베이스 곳곳에 흩어진 테스트 파일에 같은 규칙 적용', pg('arf', 29), 'g'], ['샘플 문제 10: CI에서 입력을 기다리며 멈춘 Claude Code', pg('arf', 31), 'g']] },
+      { c:'D4', en:'Prompt Engineering & Structured Output', ko:'프롬프트 엔지니어링과 구조화된 출력', p:20, pg:16,
+        sk:[
+          ['4.1 Explicit Criteria', 'explicit criteria · false positives · severity criteria', '막연한 지시 대신 무엇을 보고하고 무엇을 넘길지 구체적으로 정의. 오탐이 많은 항목은 잠시 끄고 프롬프트 개선'],
+          ['4.2 Few-Shot Prompting', '2-4 targeted examples · ambiguous cases · output format', '애매한 사례에서 왜 그 선택을 했는지 보여 주는 예시 2~4개 제공. 출력 형식 통일과 오탐 감소에 사용'],
+          ['4.3 Structured Output with Tool Use and JSON Schemas', 'tool_use · JSON schema · tool_choice · nullable fields · enum + other', '도구 호출과 JSON 스키마로 형식 오류 없는 출력 확보. 문서에 없을 수 있는 값은 nullable로 두어 지어내지 않게 하기. 의미 오류는 스키마로 막지 못함'],
+          ['4.4 Validation, Retry, and Feedback Loops', 'retry with error feedback · limits of retry · detected_pattern', '검증 오류를 붙여 다시 요청. 원문에 정보가 없으면 재시도로 해결되지 않음. 합계처럼 스스로 확인할 값을 함께 추출'],
+          ['4.5 Batch Processing', 'Message Batches API · 50% cost savings · up to 24 hours · custom_id', '기다릴 수 있는 작업(야간 보고서)은 배치로 처리. 병합 전 검사처럼 바로 필요한 작업은 실시간 호출. 실패한 건만 custom_id로 다시 제출'],
+          ['4.6 Multi-Instance and Multi-Pass Review', 'independent review instance · per-file passes · cross-file integration pass', '생성한 세션과 분리된 인스턴스로 검토. 큰 검토는 파일별 검토와 파일 간 통합 검토로 나누기']],
+        docs:[['Prompting best practices', DOC + 'build-with-claude/prompt-engineering/claude-prompting-best-practices'], ['Structured outputs', DOC + 'build-with-claude/structured-outputs'], ['Define tools', DOC + 'agents-and-tools/tool-use/define-tools'], ['Increase output consistency', DOC + 'test-and-evaluate/strengthen-guardrails/increase-consistency'], ['Batch processing', DOC + 'build-with-claude/batch-processing']],
+        doit:[['연습 3: 구조화된 데이터 추출 파이프라인 만들기', pg('arf', 25), 'g']],
+        prac:[['샘플 문제 11: 병합 전 검사와 야간 보고서를 모두 배치 API로 옮기자는 제안 평가', pg('arf', 32), 'g'], ['샘플 문제 12: 14개 파일 PR을 한 번에 검토해 생긴 들쭉날쭉한 결과', pg('arf', 32), 'g']] },
+      { c:'D5', en:'Context Management & Reliability', ko:'컨텍스트 관리와 신뢰성', p:15, pg:19,
+        sk:[
+          ['5.1 Conversation Context', 'progressive summarization · lost in the middle · case facts block · trimming tool outputs', '금액·날짜·주문 번호 같은 사실은 요약에 섞지 않고 따로 보관해 매 요청에 포함. 도구 결과는 필요한 필드만 남기기'],
+          ['5.2 Escalation and Ambiguity Resolution', 'escalation triggers · explicit customer request · policy gaps', '고객이 사람을 요청할 때, 정책에 없는 사안일 때, 진전이 없을 때 사람에게 넘기기. 감정이나 모델의 확신도 점수는 기준으로 부적합. 고객이 여러 명 조회되면 추가 정보 요청'],
+          ['5.3 Error Propagation Across Agents', 'structured error context · partial results · access failure vs empty result', '실패 유형, 시도한 내용, 부분 결과, 대안을 담아 코디네이터에 전달. 오류를 숨기거나 실패 한 번으로 전체를 멈추지 않기'],
+          ['5.4 Context in Large Codebase Exploration', 'context degradation · scratchpad files · subagent delegation · state manifests', '긴 탐색은 하위 에이전트에 맡기고 핵심 발견은 스크래치패드 파일에 기록. 중단에 대비해 에이전트 상태를 정해진 위치에 저장'],
+          ['5.5 Human Review and Confidence Calibration', 'stratified sampling · field-level confidence · labeled validation sets', '전체 정확도만 보지 않고 문서 유형·필드별로 확인. 확신도가 낮거나 원문이 모순되면 사람 검토로 보내기'],
+          ['5.6 Provenance and Uncertainty in Synthesis', 'claim-source mappings · conflicting statistics · publication dates', '주장마다 출처를 붙여 종합 단계까지 유지. 출처끼리 수치가 다르면 하나를 고르지 않고 둘 다 출처와 함께 표시. 자료 날짜 포함']],
+        docs:[['Context windows', DOC + 'build-with-claude/context-windows'], ['Compaction', DOC + 'build-with-claude/compaction'], ['Context editing', DOC + 'build-with-claude/context-editing'], ['Effective context engineering for AI agents (Anthropic 엔지니어링 글)', ENG + 'effective-context-engineering-for-ai-agents'], ['Agent SDK: subagents', CCD + 'agent-sdk/subagents']],
+        doit:[['연습 1: 에스컬레이션 판단이 들어간 여러 도구 에이전트 만들기', pg('arf', 24), 'g'], ['연습 3: 구조화된 데이터 추출 파이프라인 만들기', pg('arf', 25), 'g'], ['연습 4: 여러 에이전트 리서치 파이프라인 설계와 디버깅', pg('arf', 26), 'g']],
+        prac:[['샘플 문제 3: 쉬운 건은 사람에게 넘기고 정책 예외가 필요한 건은 직접 처리하는 에이전트', pg('arf', 28), 'g'], ['샘플 문제 8: 시간 초과된 웹 검색 하위 에이전트의 오류 전달 방식', pg('arf', 30), 'g']] }
     ] }
 };
 /* 7월판(12/6까지 적용)과 비교 */
@@ -750,9 +829,9 @@ function descHTML(d){
 }
 
 /* ---------- Cert Guidance ---------- */
-var FEE = { ao:'$99', dv:'$125', arp:'$175' };
+var FEE = { ao:'$99', dv:'$125', arp:'$175', arf:'$125' };
 var OPEN_DOM = {};
-S.gx = (location.hash.match(/guidance-(ao|dv|arp)/) || [])[1] || 'ao';
+S.gx = (location.hash.match(/guidance-(ao|dv|arp|arf)/) || [])[1] || 'ao';
 function domName(k, c){ var d = (GX[k].doms.filter(function(x){ return x.c === c; })[0]); return d ? d.ko : ''; }
 function resList(a){
   return '<ul>' + a.map(function(x){
@@ -761,7 +840,8 @@ function resList(a){
 }
 function domHTML(k, d){
   var id = k + '-' + d.c, open = !!OPEN_DOM[id];
-  var h = '<div class="dom" data-dom="' + id + '"><div class="dom-hd"><span class="dc">' + d.c + '</span><span class="dn"><b>' + esc(d.ko) + '</b><span>' + esc(d.en) + '</span></span><span class="dp"><b>' + d.p + '%</b><i aria-hidden="true"><i style="width:' + (100 * d.p / 25) + '%"></i></i></span></div>';
+  var top = Math.max.apply(null, [25].concat(GX[k].doms.map(function(x){ return x.p; })));
+  var h = '<div class="dom" data-dom="' + id + '"><div class="dom-hd"><span class="dc">' + d.c + '</span><span class="dn"><b>' + esc(d.ko) + '</b><span>' + esc(d.en) + '</span></span><span class="dp"><b>' + d.p + '%</b><i aria-hidden="true"><i style="width:' + (100 * d.p / top) + '%"></i></i></span></div>';
   h += '<ul class="sks">' + d.sk.map(function(s){ return '<li><b>' + esc(s[0]) + '</b><span class="en">' + esc(s[1]) + '</span><span class="ko">' + esc(s[2]) + '</span></li>'; }).join('') + '</ul>';
   var cnt = [['공식 자료', d.docs], ['직접 해볼 것', d.doit], ['연습할 것', d.prac]].filter(function(g){ return g[1].length; });
   h += '<button type="button" class="dom-tg" aria-expanded="' + open + '" aria-controls="r-' + id + '"><b>학습 자료 ' + (open ? '접기 ▴' : '펼치기 ▾') + '</b><span>' + cnt.map(function(g){ return g[0] + ' ' + g[1].length; }).join(' · ') + '</span></button>';
@@ -783,14 +863,14 @@ function cmpHTML(e){
 }
 function guideView(){
   var list = sorted(), e = BYK[S.gx], g = GX[e.k];
-  var h = '<div class="sec"><div><h1>시험별 안내</h1><p class="lead">12/7부터 적용되는 새 시험 가이드(11/17 공개) 기준</p></div>';
+  var h = '<div class="sec"><div><h1>시험별 안내</h1><p class="lead">' + (e.base ? e.code + ' ' + e.base + ' 기준' : '12/7부터 적용되는 새 시험 가이드(11/17 공개) 기준') + '</p></div>';
   h += '<div class="gsw" role="tablist" aria-label="시험 선택">' + list.map(function(x){ return '<button type="button" role="tab" data-gx="' + x.k + '" aria-selected="' + (x.k === e.k) + '" style="--cc:var(' + x.cc + ')"><b>' + x.code + '</b><span>' + x.name + '</span></button>'; }).join('') + '</div></div>';
   h += '<section class="gxe" style="--cc:var(' + e.cc + ')">';
   h += '<div class="gx-ttl"><div class="code">' + e.code + '</div><h2>Claude Certified ' + e.name + '</h2><div class="abbr">' + g.abbr.map(function(a){ return '<span><b>' + a[0] + '</b>' + a[1] + '</span>'; }).join('') + '</div></div>';
   h += '<div class="gblk"><h3>시험 소개</h3><dl class="kv">' + g.about.map(function(a){ return '<dt>' + esc(a[0]) + '</dt><dd>' + bl(a[1]) + '</dd>'; }).join('') + '</dl></div>';
   var facts = [
-    ['문항 수', ['70문항', '채점 60 + 비채점 10 (비채점 문항은 표시 없이 섞여 나옴)']],
-    ['문항 형식', ['시나리오 기반 객관식', '문항마다 고를 답 개수 표시']],
+    ['문항 수', g.items || ['70문항', '채점 60 + 비채점 10 (비채점 문항은 표시 없이 섞여 나옴)']],
+    ['문항 형식', g.format || ['시나리오 기반 객관식', '문항마다 고를 답 개수 표시']],
     ['시험 시간', ['120분']],
     ['응시료', [FEE[e.k] + ' (응시할 때마다 부과)']],
     ['합격 기준', ['환산 점수 720점 (100~1,000점 척도)']],
@@ -800,12 +880,12 @@ function guideView(){
     ['재응시', ['첫 탈락 후 14일, 두 번째 30일, 세 번째 90일 대기', '시험별로 12개월 안에 최대 4회']],
     ['유효 기간', ['12개월', '기한 안에 감독 없는 무료 갱신 평가로 갱신']],
     ['신분증', ['정부 발급 사진 신분증', '등록 이름과 신분증 이름이 정확히 같아야 함']],
-    ['공식 문서', [['시험 가이드 PDF (12/7 적용)', e.gNew], ['시험 등록 페이지', e.reg]]]
+    ['공식 문서', [[e.gLabel || '시험 가이드 PDF (12/7 적용)', e.gNew], ['시험 등록 페이지', e.reg]]]
   ];
   h += '<div class="gblk"><h3>시험 정보</h3><dl class="kv">' + facts.map(function(f){ return '<dt>' + f[0] + '</dt><dd>' + (f[1].length === 1 && typeof f[1][0] === 'string' ? esc(f[1][0]) : bl(f[1])) + '</dd>'; }).join('') + '</dl></div>';
   h += '<div class="gblk"><h3>출제 단원 (Domain)</h3><div class="doms">' + g.doms.map(function(d){ return domHTML(e.k, d); }).join('') + '</div></div>';
   h += '</section>';
-  h += cmpHTML(e);
+  if (CMP[e.k]) h += cmpHTML(e);
   return h;
 }
 
@@ -814,10 +894,12 @@ function guideView(){
 var VIEW = document.getElementById('view');
 var R0 = '2026-10-15', R1 = '2027-03-31';
 function pos(s){ var t = Math.min(Math.max(pd(s), pd(R0)), pd(R1)); return 100 * (t - pd(R0)) / (pd(R1) - pd(R0)); }
-function sorted(){ return EXAMS.slice().sort(function(a, b){ return pd(examDate(a.k)) - pd(examDate(b.k)); }); }
+/* 응시일이 없는 시험(def:null이고 날짜를 고르지 않음)은 맨 뒤 */
+function sorted(){ function t(e){ var d = examDate(e.k); return d ? pd(d) : 9e15; } return EXAMS.slice().sort(function(a, b){ return t(a) - t(b); }); }
 
 function timeline(list){
-  var h = '<div class="tl" role="group" aria-label="응시일 타임라인"><div class="tl-track" id="tlTrack">';
+  list = list.filter(function(e){ return examDate(e.k); });
+  var h = '<div class="tl" role="group" aria-label="응시일 타임라인"><div class="tl-track" id="tlTrack"' + (list.length > 3 ? ' style="height:' + (56 + list.length * 24) + 'px"' : '') + '>';
   [['2026-11-01','11월'],['2026-12-01','12월'],['2027-01-01','1월'],['2027-02-01','2월'],['2027-03-01','3월']].forEach(function(m){
     h += '<div class="tl-tick" style="left:' + pos(m[0]) + '%"></div><div class="tl-m" style="left:' + pos(m[0]) + '%">' + m[1] + '</div>';
   });
@@ -915,16 +997,16 @@ function render(){
   if (S.view === 'chal'){ VIEW.innerHTML = chalView(); return; }
   var list = sorted();
   var h = '<div class="sec"><div><h1>시험 일정과 학습 자료</h1><p class="lead">Claude 자격증 시험별 응시일과 공식 학습 자료</p></div>';
-  h += '<div class="notice"><b>새 시험 가이드 공개 (11/17)</b>' + bl(['12/7 이후 응시는 새 가이드 기준', '세 시험 모두 70문항 (채점 60 + 비채점 10)', '출제 단원 비중 변경']) + '<p class="nl">단원별 내용과 바뀐 점: <a href="#guidance" data-go="guide">Cert Guidance 탭</a></p></div></div>';
+  h += '<div class="notice"><b>새 시험 가이드 공개 (11/17)</b>' + bl(['12/7 이후 응시는 새 가이드 기준', 'CCAO-F, CCDV-F, CCAR-P 모두 70문항 (채점 60 + 비채점 10)', '출제 단원 비중 변경', 'CCAR-F: 시험 가이드 1.0판(2026년 7월 적용) 기준 60문항']) + '<p class="nl">단원별 내용과 바뀐 점: <a href="#guidance" data-go="guide">Cert Guidance 탭</a></p></div></div>';
 
   h += '<div class="sec"><div><h2>응시 일정</h2></div>';
   h += timeline(list);
-  h += '<div class="exams">' + list.map(function(e){
-    var d = examDate(e.k), after = pd(d) >= pd(REVAMP_DAY);
-    var ul = '<ul class="bl"><li>' + md(d) + '(' + wd(d) + ') 응시</li><li>기준: ' + (after ? '새 가이드 (12/7 적용)' : '7월판 가이드 (12/6까지)') + '</li><li>' + (after ? e.facts : e.factsOld) + '</li>' +
-      '<li>탈락 시 재응시' + bl(['첫 탈락: ' + md(addD(d, 14)) + '부터', '두 번째 탈락: 30일 후', '세 번째 탈락: 90일 후', '12개월에 최대 4회']) + '</li>' + teachLine(e.k, d) + '</ul>';
-    return '<div class="ex" style="--cc:var(' + e.cc + ')"><div class="ex-hd"><b>' + e.code + '</b><span class="dd">' + dday(d) + '</span></div><div class="nm">Claude Certified ' + e.name + '</div>' +
-      '<label>응시일<input type="date" data-exam="' + e.k + '" value="' + d + '" min="2026-10-15" max="2027-12-31"></label>' + ul +
+  h += '<div class="exams' + (list.length > 3 ? ' two' : '') + '">' + list.map(function(e){
+    var d = examDate(e.k), after = !d || pd(d) >= pd(REVAMP_DAY);
+    var ul = '<ul class="bl"><li>' + (d ? md(d) + '(' + wd(d) + ') 응시' : '응시일 미정. 날짜를 고르면 일정에 표시') + '</li><li>기준: ' + (e.base || (after ? '새 가이드 (12/7 적용)' : '7월판 가이드 (12/6까지)')) + '</li><li>' + (e.base || after ? e.facts : e.factsOld) + '</li>' +
+      '<li>탈락 시 재응시' + bl([d ? '첫 탈락: ' + md(addD(d, 14)) + '부터' : '첫 탈락: 14일 후', '두 번째 탈락: 30일 후', '세 번째 탈락: 90일 후', '12개월에 최대 4회']) + '</li>' + (d ? teachLine(e.k, d) : '') + '</ul>';
+    return '<div class="ex" style="--cc:var(' + e.cc + ')"><div class="ex-hd"><b>' + e.code + '</b><span class="dd">' + (d ? dday(d) : '미정') + '</span></div><div class="nm">Claude Certified ' + e.name + '</div>' +
+      '<label>응시일<input type="date" data-exam="' + e.k + '" value="' + (d || '') + '" min="2026-10-15" max="2027-12-31"></label>' + ul +
       '<a class="reg" href="' + e.reg + '" target="_blank" rel="noopener">시험 등록 페이지 ↗</a><div class="regn">' + bl(['Register → 시험·프로필 확인 → Continue to Pearson', '프로필 이름은 신분증 이름과 똑같이']).replace('</ul>', '<li>영어 시험 시간 연장은 예약 전에 신청: <a href="#esl">신청 방법</a></li></ul>') + '</div></div>';
   }).join('') + '</div></div>';
 
@@ -933,7 +1015,7 @@ function render(){
   h += '<div class="sec"><div><h2>시험별 학습 자료</h2></div>';
   list.forEach(function(e){
     var d = examDate(e.k);
-    h += '<div class="mat" style="--cc:var(' + e.cc + ')"><div class="mat-hd"><b>' + e.code + '</b><span>' + e.name + ' · ' + md(d) + ' 응시 · ' + dday(d) + '</span></div><ol>';
+    h += '<div class="mat" style="--cc:var(' + e.cc + ')"><div class="mat-hd"><b>' + e.code + '</b><span>' + e.name + ' · ' + (d ? md(d) + ' 응시 · ' + dday(d) : '응시일 미정') + '</span></div><ol>';
     MATS[e.k].forEach(function(m){
       var done = isDone(e.k, m.id), cid = 'c-' + e.k + '-' + m.id, key = e.k + ':' + m.id, has = !!CUR[key], open = has && !!OPEN[key];
       var title = m.u ? '<a href="' + m.u + '" target="_blank" rel="noopener">' + esc(m.t) + ' ↗</a>' : esc(m.t);
@@ -951,6 +1033,7 @@ function render(){
 VIEW.addEventListener('change', function(e){
   var t = e.target;
   if (t.dataset.exam){
+    if (t.value === '' && !BYK[t.dataset.exam].def){ S.ex[t.dataset.exam] = { date:'' }; persist('exams', t.dataset.exam, S.ex[t.dataset.exam]); render(); return; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(t.value)) return;
     S.ex[t.dataset.exam] = { date:t.value }; persist('exams', t.dataset.exam, S.ex[t.dataset.exam]); render();
     var again = VIEW.querySelector('[data-exam="' + t.dataset.exam + '"]'); if (again) again.focus();
