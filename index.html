@@ -289,7 +289,7 @@ footer a{color:var(--muted)}
 <main><div class="wrap" id="view"></div></main>
 <footer><div class="wrap">
   <span>비공식 학습 도구 · 시험 정보 출처: Anthropic Partner Academy 공식 안내 (2026년 11월 18일 확인)</span>
-  <span><a href="https://thevoyager141.github.io/ccaf-academy/" target="_blank" rel="noopener">Claude 설계자 과정 (CCAR-F) ↗</a> · <a id="aoFoot" href="https://thevoyager141.github.io/ccao-academy/" target="_blank" rel="noopener">Claude 활용 과정 (CCAO-F) ↗</a> · <a id="dvFoot" href="https://thevoyager141.github.io/ccdv-academy/" target="_blank" rel="noopener">Claude 개발자 과정 (CCDV-F) ↗</a> · WMBB · CLAUDE PARTNER NETWORK</span>
+  <span><a id="aoFoot" href="https://thevoyager141.github.io/ccao-academy/" target="_blank" rel="noopener">Claude 활용 과정 (CCAO-F) ↗</a> · <a href="https://thevoyager141.github.io/ccaf-academy/" target="_blank" rel="noopener">Claude 설계자 과정 (CCAR-F) ↗</a> · <a id="dvFoot" href="https://thevoyager141.github.io/ccdv-academy/" target="_blank" rel="noopener">Claude 개발자 과정 (CCDV-F) ↗</a> · WMBB · CLAUDE PARTNER NETWORK</span>
 </div></footer>
 
 <script>
@@ -314,16 +314,17 @@ var GUIDE_DAY = '2026-11-17', REVAMP_DAY = '2026-12-07';
 var PRIVATE = !/github\.io$/.test(location.hostname), TEACH_DAY = '2027-01-09', TEACH_NEED = { ao:true, dv:true };
 
 var EXAMS = [
+  /* 순서는 난이도순: CCAO-F, CCAR-F, CCDV-F, CCAR-P. 세 메뉴가 모두 이 순서를 씀 */
   { k:'ao', code:'CCAO-F', name:'Associate – Foundations', def:'2026-12-09', cc:'--c-ao', facts:'70문항(채점 60) · 120분 · $99', factsOld:'60문항 · 120분 · $99', gNew:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf', gOld:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf',
     reg:P+'claude-certified-associate-foundations-certification', prep:P+'path/claude-certified-associate-foundations' },
+  /* CCAR-F: 12/7 개편 대상인 나머지 세 시험과 따로 정리. 시험 가이드 1.2판(2026년 12월 적용) 기준. 응시일 기본값 없음(def:null).
+     1.2판 PDF는 시험 페이지의 Downloads에서만 받을 수 있고(로그인 필요) 고정 주소가 없음. gNew는 로그인 없이 열리는 1.0판 PDF이고 연습·샘플 문제 쪽 번호 링크(pg)에 씀. 연습 4개와 샘플 문제 12개는 두 판의 내용이 같음(2026-12-15 대조) */
+  { k:'arf', code:'CCAR-F', name:'Architect – Foundations', def:null, cc:'--accent', facts:'60문항 · 120분 · $125', base:'시험 가이드 1.2판 (2026년 12월 적용)', gNew:'https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf',
+    reg:P+'claude-certified-architect-foundations-certification' },
   { k:'dv', code:'CCDV-F', name:'Developer – Foundations', def:'2026-12-23', cc:'--c-dv', facts:'70문항(채점 60) · 120분 · $125', factsOld:'53문항 · 120분 · $125', gNew:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf', gOld:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf',
     reg:P+'claude-certified-developer-foundations-certification', prep:P+'path/claude-certified-developer-foundations' },
   { k:'arp', code:'CCAR-P', name:'Architect – Professional', def:'2027-03-03', cc:'--c-arp', facts:'70문항(채점 60) · 120분 · $175', factsOld:'63문항 · 120분 · $175', gNew:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf', gOld:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf',
-    reg:P+'claude-certified-architect-professional-certification', prep:P+'path/claude-certified-architect-professional' },
-  /* CCAR-F: 12/7 개편 대상인 위 세 시험과 따로 정리. 시험 가이드 1.2판(2026년 12월 적용) 기준. 응시일 기본값 없음(def:null).
-     1.2판 PDF는 시험 페이지의 Downloads에서만 받을 수 있고(로그인 필요) 고정 주소가 없음. gNew는 로그인 없이 열리는 1.0판 PDF이고 연습·샘플 문제 쪽 번호 링크(pg)에 씀. 연습 4개와 샘플 문제 12개는 두 판의 내용이 같음(2026-12-15 대조) */
-  { k:'arf', code:'CCAR-F', name:'Architect – Foundations', def:null, cc:'--accent', facts:'60문항 · 120분 · $125', base:'시험 가이드 1.2판 (2026년 12월 적용)', gNew:'https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf',
-    reg:P+'claude-certified-architect-foundations-certification' }
+    reg:P+'claude-certified-architect-professional-certification', prep:P+'path/claude-certified-architect-professional' }
 ];
 var BYK = {}; EXAMS.forEach(function(e){ BYK[e.k] = e; });
 /* 공식 학습 경로·Prep Course 커리큘럼과 강좌 설명 (Partner Academy, 2026-11-18 재확인). later = Prep Course 모듈 */
@@ -896,8 +897,8 @@ function guideView(){
 var VIEW = document.getElementById('view');
 var R0 = '2026-10-15', R1 = '2027-03-31';
 function pos(s){ var t = Math.min(Math.max(pd(s), pd(R0)), pd(R1)); return 100 * (t - pd(R0)) / (pd(R1) - pd(R0)); }
-/* 응시일이 없는 시험(def:null이고 날짜를 고르지 않음)은 맨 뒤 */
-function sorted(){ function t(e){ var d = examDate(e.k); return d ? pd(d) : 9e15; } return EXAMS.slice().sort(function(a, b){ return t(a) - t(b); }); }
+/* 시험 순서는 EXAMS에 적은 난이도순으로 고정. 응시일을 바꿔도 순서는 그대로 */
+function sorted(){ return EXAMS.slice(); }
 
 function timeline(list){
   list = list.filter(function(e){ return examDate(e.k); });
