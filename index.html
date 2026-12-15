@@ -320,8 +320,9 @@ var EXAMS = [
     reg:P+'claude-certified-developer-foundations-certification', prep:P+'path/claude-certified-developer-foundations' },
   { k:'arp', code:'CCAR-P', name:'Architect – Professional', def:'2027-03-03', cc:'--c-arp', facts:'70문항(채점 60) · 120분 · $175', factsOld:'63문항 · 120분 · $175', gNew:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf', gOld:'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf',
     reg:P+'claude-certified-architect-professional-certification', prep:P+'path/claude-certified-architect-professional' },
-  /* CCAR-F: 12/7 개편 대상인 위 세 시험과 따로 정리. 시험 가이드 1.0판(2026년 7월 적용) 기준. 응시일 기본값 없음(def:null) */
-  { k:'arf', code:'CCAR-F', name:'Architect – Foundations', def:null, cc:'--accent', facts:'60문항 · 120분 · $125', base:'시험 가이드 1.0판 (2026년 7월 적용)', gLabel:'시험 가이드 PDF (1.0판, 2026년 7월 적용)', gNew:'https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf',
+  /* CCAR-F: 12/7 개편 대상인 위 세 시험과 따로 정리. 시험 가이드 1.2판(2026년 12월 적용) 기준. 응시일 기본값 없음(def:null).
+     1.2판 PDF는 시험 페이지의 Downloads에서만 받을 수 있고(로그인 필요) 고정 주소가 없음. gNew는 로그인 없이 열리는 1.0판 PDF이고 연습·샘플 문제 쪽 번호 링크(pg)에 씀. 연습 4개와 샘플 문제 12개는 두 판의 내용이 같음(2026-12-15 대조) */
+  { k:'arf', code:'CCAR-F', name:'Architect – Foundations', def:null, cc:'--accent', facts:'60문항 · 120분 · $125', base:'시험 가이드 1.2판 (2026년 12월 적용)', gNew:'https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf',
     reg:P+'claude-certified-architect-foundations-certification' }
 ];
 var BYK = {}; EXAMS.forEach(function(e){ BYK[e.k] = e; });
@@ -440,6 +441,7 @@ var CUR = {
   ]
 };
 CUR['arf:path'] = CUR['arp:path'];
+BYK.arf.gDocs = [['시험 가이드 1.2판 (2026년 12월 적용): 시험 페이지의 Downloads에서 받기 · 로그인 필요', BYK.arf.reg], ['시험 가이드 1.0판 PDF (2026년 7월 적용): 로그인 없이 열림 · 연습과 샘플 문제는 1.2판과 같음', BYK.arf.gNew], ['시험 등록 페이지', BYK.arf.reg]];
 function curCount(key){ var n = 0, l = 0; (CUR[key] || []).forEach(function(g){ g.c.forEach(function(x){ n++; if (x.later) l++; }); }); return { n:n, later:l, now:n - l }; }
 var MATS = {
   ao: [
@@ -463,7 +465,7 @@ var MATS = {
     { id:'prac', t:'CCAR-P 연습 문제·모의고사', d:['새 가이드 기준 영어 연습 문제와 모의고사'], w:'공개 예정', u:null }
   ],
   arf: [
-    { id:'guide', t:'시험 가이드 (1.0판)', d:['출제 단원, 단원별 비중, 평가 항목, 시나리오 6개, 샘플 문제 12개를 담은 공식 문서', '2026년 7월 적용', '단원별 정리: Cert Guidance 탭'], w:'공개됨', u:BYK.arf.gNew },
+    { id:'guide', t:'시험 가이드 (1.2판)', d:['출제 단원, 단원별 비중, 평가 항목, 시나리오 6개, 샘플 문제 12개를 담은 공식 문서', '2026년 12월 적용', '시험 페이지의 Downloads에서 받기 (로그인 필요)', '단원별 정리: Cert Guidance 탭'], w:'공개됨', u:BYK.arf.reg },
     { id:'path', t:'Claude Architect 학습 경로', m:'11개 강좌 + 선택 강좌 · 약 9시간', d:['CCAR-F(Architect – Foundations)용 공식 학습 경로', 'Claude Platform 101, Claude Code 101, MCP·하위 에이전트 입문 포함'], w:'지금 가능', u:P+'path/claude-architect' },
     { id:'acad', t:'Claude 설계자 과정', d:['CCAR-F 학습 사이트', ['구성', ['출제 영역별 레슨과 AI 이해 기초 파트', '영어 연습 문제', '60문항 모의고사']]], w:'지금 가능', u:AF_SITE }
   ]
@@ -722,7 +724,7 @@ var GX = {
     ],
     pre:'가이드에 명시 없음 (Claude API, Agent SDK, Claude Code, MCP 실무 6개월 이상 경험자 대상)',
     items:['60문항'],
-    format:['객관식 (단일·복수 선택)', '문항마다 고를 답 개수 표시', '시나리오 6개 중 4개가 무작위로 출제'],
+    format:['시나리오 기반 객관식', '문항마다 정답 1개와 오답 3개', '시나리오 6개 중 4개가 무작위로 출제'],
     doms:[
       { c:'D1', en:'Agentic Architecture & Orchestration', ko:'에이전트 아키텍처와 오케스트레이션', p:27, pg:5,
         sk:[
@@ -748,13 +750,13 @@ var GX = {
         prac:[['샘플 문제 2: 주문 문의에 get_customer를 부르는 에이전트와 짧은 도구 설명', pg('arf', 27), 'g'], ['샘플 문제 9: 종합 에이전트의 사실 확인 때문에 늘어난 왕복 횟수', pg('arf', 31), 'g']] },
       { c:'D3', en:'Claude Code Configuration & Workflows', ko:'Claude Code 설정과 워크플로', p:20, pg:12,
         sk:[
-          ['3.1 CLAUDE.md Hierarchy and Organization', 'user / project / directory level · @import · .claude/rules/ · /memory', '사용자·프로젝트·디렉터리 수준 CLAUDE.md의 적용 범위 구분. 팀 공통 지침은 프로젝트 수준에 두기. 큰 파일은 @import와 .claude/rules/로 나누기'],
+          ['3.1 CLAUDE.md Hierarchy and Organization', 'user / project / directory level · @import · .claude/rules/ · /memory · settings permission rules · hooks', '사용자·프로젝트·디렉터리 수준 CLAUDE.md의 적용 범위 구분. 팀 공통 지침은 프로젝트 수준에 두기. 큰 파일은 @import와 .claude/rules/로 나누기. 1.2판 추가: 선호 사항은 CLAUDE.md 지침, 금지 사항은 settings 파일의 권한 규칙, 매번 실행해야 하는 동작은 훅으로 나눠 설정'],
           ['3.2 Custom Slash Commands and Skills', '.claude/commands/ · .claude/skills/ · context: fork · allowed-tools · argument-hint', '팀 공용 명령은 프로젝트 저장소에, 개인용은 홈 디렉터리에 두기. 출력이 긴 스킬은 context: fork로 분리하고 allowed-tools로 도구 제한'],
           ['3.3 Path-Specific Rules', 'YAML frontmatter paths · glob patterns · conditional loading', '여러 디렉터리에 흩어진 파일(예: 테스트 파일)의 규칙은 glob 패턴을 쓴 .claude/rules/ 파일에 두고 해당 파일을 고칠 때만 불러오기'],
           ['3.4 Plan Mode vs Direct Execution', 'plan mode · direct execution · Explore subagent', '여러 파일에 걸치거나 구조 결정이 필요한 작업은 plan mode. 범위가 분명한 작은 수정은 바로 실행. 긴 탐색은 Explore 하위 에이전트로 분리'],
           ['3.5 Iterative Refinement', 'input/output examples · test-driven iteration · interview pattern', '설명만으로 결과가 흔들리면 입력·출력 예시 2~3개 제시. 테스트를 먼저 쓰고 실패 결과로 고치기. 서로 얽힌 문제는 한 메시지에, 독립된 문제는 차례로 처리'],
-          ['3.6 CI/CD Integration', '-p / --print · --output-format json · --json-schema · independent review instance', 'CI에서는 -p로 비대화형 실행. 결과를 JSON 스키마로 받아 PR 댓글에 사용. 코드를 만든 세션과 다른 인스턴스로 검토']],
-        docs:[['Claude Code docs: memory (CLAUDE.md)', CCD + 'memory'], ['Claude Code docs: skills', CCD + 'skills'], ['Claude Code docs: permission modes', CCD + 'permission-modes'], ['Claude Code docs: subagents', CCD + 'sub-agents'], ['Claude Code docs: headless', CCD + 'headless'], ['Claude Code docs: CLI reference', CCD + 'cli-reference'], ['Claude Code docs: GitHub Actions', CCD + 'github-actions']],
+          ['3.6 CI/CD Integration', '-p / --print · --output-format json · --json-schema · independent review instance · --max-turns · --max-budget-usd · --system-prompt / --append-system-prompt · REVIEW.md', 'CI에서는 -p로 비대화형 실행. 결과를 JSON 스키마로 받아 PR 댓글에 사용. 코드를 만든 세션과 다른 인스턴스로 검토. 1.2판 추가: 자동 실행에 턴 수와 비용 상한을 걸어 끝없이 반복하거나 지출하지 않게 하기. 시스템 프롬프트를 바꾸거나 덧붙이는 플래그. 코드 리뷰 전용 저장소 지침 REVIEW.md로 무엇을 지적하고 넘길지 조정']],
+        docs:[['Claude Code docs: memory (CLAUDE.md)', CCD + 'memory'], ['Claude Code docs: skills', CCD + 'skills'], ['Claude Code docs: permission modes', CCD + 'permission-modes'], ['Claude Code docs: permissions', CCD + 'permissions'], ['Claude Code docs: hooks', CCD + 'hooks-guide'], ['Claude Code docs: subagents', CCD + 'sub-agents'], ['Claude Code docs: headless', CCD + 'headless'], ['Claude Code docs: CLI reference', CCD + 'cli-reference'], ['Claude Code docs: GitHub Actions', CCD + 'github-actions'], ['Claude Code docs: Code Review (REVIEW.md)', CCD + 'code-review']],
         doit:[['연습 2: 팀 개발 흐름에 맞춘 Claude Code 설정', pg('arf', 25), 'g']],
         prac:[['샘플 문제 4: 모든 팀원이 쓰는 /review 명령 파일을 둘 위치', pg('arf', 28), 'g'], ['샘플 문제 5: 모놀리식 애플리케이션을 마이크로서비스로 나누는 작업의 진행 방식', pg('arf', 29), 'g'], ['샘플 문제 6: 코드베이스 곳곳에 흩어진 테스트 파일에 같은 규칙 적용', pg('arf', 29), 'g'], ['샘플 문제 10: CI에서 입력을 기다리며 멈춘 Claude Code', pg('arf', 31), 'g']] },
       { c:'D4', en:'Prompt Engineering & Structured Output', ko:'프롬프트 엔지니어링과 구조화된 출력', p:20, pg:16,
@@ -770,7 +772,7 @@ var GX = {
         prac:[['샘플 문제 11: 병합 전 검사와 야간 보고서를 모두 배치 API로 옮기자는 제안 평가', pg('arf', 32), 'g'], ['샘플 문제 12: 14개 파일 PR을 한 번에 검토해 생긴 들쭉날쭉한 결과', pg('arf', 32), 'g']] },
       { c:'D5', en:'Context Management & Reliability', ko:'컨텍스트 관리와 신뢰성', p:15, pg:19,
         sk:[
-          ['5.1 Conversation Context', 'progressive summarization · lost in the middle · case facts block · trimming tool outputs', '금액·날짜·주문 번호 같은 사실은 요약에 섞지 않고 따로 보관해 매 요청에 포함. 도구 결과는 필요한 필드만 남기기'],
+          ['5.1 Conversation Context', 'progressive summarization · lost in the middle · case facts block · trimming tool outputs · sliding windows · tool definition size', '금액·날짜·주문 번호 같은 사실은 요약에 섞지 않고 따로 보관해 매 요청에 포함. 도구 결과는 필요한 필드만 남기기. 1.2판 추가: 대화 기록과 검색 결과에 슬라이딩 윈도 적용, 도구 정의가 차지하는 컨텍스트 계산'],
           ['5.2 Escalation and Ambiguity Resolution', 'escalation triggers · explicit customer request · policy gaps', '고객이 사람을 요청할 때, 정책에 없는 사안일 때, 진전이 없을 때 사람에게 넘기기. 감정이나 모델의 확신도 점수는 기준으로 부적합. 고객이 여러 명 조회되면 추가 정보 요청'],
           ['5.3 Error Propagation Across Agents', 'structured error context · partial results · access failure vs empty result', '실패 유형, 시도한 내용, 부분 결과, 대안을 담아 코디네이터에 전달. 오류를 숨기거나 실패 한 번으로 전체를 멈추지 않기'],
           ['5.4 Context in Large Codebase Exploration', 'context degradation · scratchpad files · subagent delegation · state manifests', '긴 탐색은 하위 에이전트에 맡기고 핵심 발견은 스크래치패드 파일에 기록. 중단에 대비해 에이전트 상태를 정해진 위치에 저장'],
@@ -880,7 +882,7 @@ function guideView(){
     ['재응시', ['첫 탈락 후 14일, 두 번째 30일, 세 번째 90일 대기', '시험별로 12개월 안에 최대 4회']],
     ['유효 기간', ['12개월', '기한 안에 감독 없는 무료 갱신 평가로 갱신']],
     ['신분증', ['정부 발급 사진 신분증', '등록 이름과 신분증 이름이 정확히 같아야 함']],
-    ['공식 문서', [[e.gLabel || '시험 가이드 PDF (12/7 적용)', e.gNew], ['시험 등록 페이지', e.reg]]]
+    ['공식 문서', e.gDocs || [[e.gLabel || '시험 가이드 PDF (12/7 적용)', e.gNew], ['시험 등록 페이지', e.reg]]]
   ];
   h += '<div class="gblk"><h3>시험 정보</h3><dl class="kv">' + facts.map(function(f){ return '<dt>' + f[0] + '</dt><dd>' + (f[1].length === 1 && typeof f[1][0] === 'string' ? esc(f[1][0]) : bl(f[1])) + '</dd>'; }).join('') + '</dl></div>';
   h += '<div class="gblk"><h3>출제 단원 (Domain)</h3><div class="doms">' + g.doms.map(function(d){ return domHTML(e.k, d); }).join('') + '</div></div>';
@@ -997,7 +999,7 @@ function render(){
   if (S.view === 'chal'){ VIEW.innerHTML = chalView(); return; }
   var list = sorted();
   var h = '<div class="sec"><div><h1>시험 일정과 학습 자료</h1><p class="lead">Claude 자격증 시험별 응시일과 공식 학습 자료</p></div>';
-  h += '<div class="notice"><b>새 시험 가이드 공개 (11/17)</b>' + bl(['12/7 이후 응시는 새 가이드 기준', 'CCAO-F, CCDV-F, CCAR-P 모두 70문항 (채점 60 + 비채점 10)', '출제 단원 비중 변경', 'CCAR-F: 시험 가이드 1.0판(2026년 7월 적용) 기준 60문항']) + '<p class="nl">단원별 내용과 바뀐 점: <a href="#guidance" data-go="guide">Cert Guidance 탭</a></p></div></div>';
+  h += '<div class="notice"><b>새 시험 가이드 공개 (11/17)</b>' + bl(['12/7 이후 응시는 새 가이드 기준', 'CCAO-F, CCDV-F, CCAR-P 모두 70문항 (채점 60 + 비채점 10)', '출제 단원 비중 변경', 'CCAR-F: 시험 가이드 1.2판(2026년 12월 적용) 기준 60문항']) + '<p class="nl">단원별 내용과 바뀐 점: <a href="#guidance" data-go="guide">Cert Guidance 탭</a></p></div></div>';
 
   h += '<div class="sec"><div><h2>응시 일정</h2></div>';
   h += timeline(list);
